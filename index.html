@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Vikash Digital Library - A peaceful study space with 33 seats, AC, and high-speed Wi-Fi.">
+    <title>Vikash Digital Library | Focus, Study, Succeed</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- CSS SETTINGS --- */
+        :root {
+            --primary-blue: #0f172a; /* Dark Blue - Professional */
+            --secondary-gray: #64748b; /* Text Gray */
+            --accent-blue: #2563eb; /* Button Blue */
+            --bg-light: #f8fafc;
+            --white: #ffffff;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            color: #1e293b;
+            background-color: var(--white);
+            line-height: 1.6;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            color: var(--primary-blue);
+        }
+
+        a { text-decoration: none; }
+        ul { list-style: none; }
+
+        /* --- BUTTONS --- */
+        .btn {
+            display: inline-block;
+            padding: 12px 28px;
+            border-radius: 6px;
+            font-weight: 600;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background-color: var(--accent-blue);
+            color: white;
+            border: 2px solid var(--accent-blue);
+        }
+
+        .btn-primary:hover {
+            background-color: transparent;
+            color: var(--accent-blue);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: white;
+            border: 2px solid white;
+            margin-left: 10px;
+        }
+
+        .btn-outline:hover {
+            background-color: white;
+            color: var(--primary-blue);
+        }
+
+        /* --- HEADER --- */
+        header {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            height: 80px;
+            display: flex;
+            align-items: center;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            width: 100%;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-blue);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            color: var(--primary-blue);
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+
+        .nav-links a:hover { color: var(--accent-blue); }
+
+        .header-phone {
+            font-weight: 600;
+            color: var(--accent-blue);
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            background: linear-gradient(rgba(15, 23, 42, 0.9), rgba(15, 23, 42, 0.85)), url('https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80');
+            background-size: cover;
+            background-position: center;
+            height: 90vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+        }
+
+        .hero h1 {
+            color: white;
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: #cbd5e1;
+            margin-bottom: 30px;
+            font-weight: 300;
+        }
+
+        /* --- SECTIONS COMMON --- */
+        section { padding: 80px 0; }
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        .section-title h2 { font-size: 2.2rem; margin-bottom: 10px; }
+        .section-title p { color: var(--secondary-gray); }
+
+        /* --- ABOUT & SEATS --- */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .seats-card {
+            background: var(--primary-blue);
+            color: white;
+            padding: 40px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+
+        .seats-number {
+            font-size: 4.5rem;
+            font-weight: 700;
+            color: #60a5fa; /* Lighter blue for contrast */
+            line-height: 1;
+        }
+
+        /* --- FACILITIES --- */
+        .bg-light { background-color: var(--bg-light); }
+        
+        .facilities-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .facility-card {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            text-align: center;
+            transition: var(--transition);
+            border-bottom: 3px solid transparent;
+        }
+
+        .facility-card:hover {
+            transform: translateY(-5px);
+            border-bottom: 3px solid var(--accent-blue);
+        }
+
+        .facility-icon {
+            font-size: 2rem;
+            color: var(--primary-blue);
+            margin-bottom: 15px;
+        }
+
+        /* --- GALLERY --- */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .gallery-item {
+            height: 250px;
+            background-color: #e2e8f0;
+            border-radius: 8px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #94a3b8;
+        }
+        
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        
+        .gallery-item:hover img { transform: scale(1.05); }
+
+        /* --- CONTACT --- */
+        .contact-box {
+            text-align: center;
+            background: var(--bg-light);
+            padding: 50px;
+            border-radius: 12px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .phone-display {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary-blue);
+            margin: 20px 0;
+            display: block;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background: var(--primary-blue);
+            color: #94a3b8;
+            text-align: center;
+            padding: 40px 0;
+            font-size: 0.9rem;
+        }
+
+        footer p { margin-bottom: 10px; }
+        footer a { color: white; }
+
+        /* --- MOBILE RESPONSIVENESS --- */
+        .menu-toggle { display: none; font-size: 1.5rem; cursor: pointer; }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 80px;
+                left: 0;
+                width: 100%;
+                background: white;
+                padding: 20px;
+                box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+            }
+            .nav-links.active { display: flex; }
+            .header-phone span { display: none; } /* Hide number text on mobile header, show icon only */
+            .menu-toggle { display: block; }
+            .about-grid { grid-template-columns: 1fr; }
+            .hero h1 { font-size: 2rem; }
+            .hero { height: 80vh; }
+            .btn-outline { display: block; margin: 10px 0 0 0; }
+        }
+        
+        /* Animation Fade In */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">
+                    <i class="fas fa-book-reader"></i> Vikash Digital Library
+                </div>
+                
+                <div class="nav-right">
+                    <div class="nav-links" id="navLinks">
+                        <a href="#about">About</a>
+                        <a href="#facilities">Facilities</a>
+                        <a href="#gallery">Gallery</a>
+                        <a href="#contact">Contact</a>
+                    </div>
+                    
+                    <a href="tel:91529152137319" class="header-phone">
+                        <i class="fas fa-phone-alt"></i>
+                        <span>91529152137319</span>
+                    </a>
+
+                    <div class="menu-toggle" onclick="toggleMenu()">
+                        <i class="fas fa-bars"></i>
+                    </div>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero" id="home">
+        <div class="container reveal">
+            <h1>A Peaceful Place to Focus,<br>Study, and Succeed</h1>
+            <p>Join the best study environment for serious aspirants.</p>
+            <div style="margin-top: 20px;">
+                <a href="#contact" class="btn btn-primary">Join Now</a>
+                <a href="tel:91529152137319" class="btn btn-outline">Call Now</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="about">
+        <div class="container">
+            <div class="about-grid">
+                <div class="reveal">
+                    <h2>About Vikash Digital Library</h2>
+                    <p style="margin-top: 15px; color: #334155;">
+                        We provide a modern, well-equipped, and strictly disciplined environment designed for students preparing for competitive exams (UPSC, JEE, NEET, CA) and government jobs.
+                    </p>
+                    <ul style="margin-top: 20px; color: #475569;">
+                        <li style="margin-bottom: 10px;"><i class="fas fa-check-circle" style="color: var(--accent-blue);"></i> Calm atmosphere for deep focus</li>
+                        <li style="margin-bottom: 10px;"><i class="fas fa-check-circle" style="color: var(--accent-blue);"></i> Safe and secure environment</li>
+                        <li><i class="fas fa-check-circle" style="color: var(--accent-blue);"></i> Ideal for serious students</li>
+                    </ul>
+                </div>
+                <div class="seats-card reveal">
+                    <div class="seats-number">33</div>
+                    <h3>Total Seats</h3>
+                    <p style="margin-top: 10px; color: #e2e8f0;">Limited Admission. Spacious & Comfortable.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="facilities" class="bg-light">
+        <div class="container">
+            <div class="section-title reveal">
+                <h2>Premium Facilities</h2>
+                <p>Designed for your comfort during long study hours.</p>
+            </div>
+
+            <div class="facilities-grid reveal">
+                <div class="facility-card">
+                    <i class="fas fa-wifi facility-icon"></i>
+                    <h4>Free High-Speed Wi-Fi</h4>
+                    <p style="font-size: 0.9rem; color: #64748b;">Fast internet for online classes.</p>
+                </div>
+                <div class="facility-card">
+                    <i class="fas fa-snowflake facility-icon"></i>
+                    <h4>Fully Air Conditioned</h4>
+                    <p style="font-size: 0.9rem; color: #64748b;">Climate controlled environment.</p>
+                </div>
+                <div class="facility-card">
+                    <i class="fas fa-lightbulb facility-icon"></i>
+                    <h4>Bright Desk Lights</h4>
+                    <p style="font-size: 0.9rem; color: #64748b;">Dedicated light on every seat.</p>
+                </div>
+                <div class="facility-card">
+                    <i class="fas fa-video facility-icon"></i>
+                    <h4>CCTV Security</h4>
+                    <p style="font-size: 0.9rem; color: #64748b;">24/7 Monitoring for safety.</p>
+                </div>
+                <div class="facility-card">
+                    <i class="fas fa-bolt facility-icon"></i>
+                    <h4>Power Backup</h4>
+                    <p style="font-size: 0.9rem; color: #64748b;">Uninterrupted electricity.</p>
+                </div>
+                <div class="facility-card">
+                    <i class="fas fa-tint facility-icon"></i>
+                    <h4>RO Water</h4>
+                    <p style="font-size: 0.9rem; color: #64748b;">Clean drinking water facility.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="gallery">
+        <div class="container reveal">
+            <div class="section-title">
+                <h2>Our Gallery</h2>
+            </div>
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="https://placehold.co/600x400/f1f5f9/1e293b?text=Study+Hall" alt="Study Hall">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://placehold.co/600x400/f1f5f9/1e293b?text=Desk+Setup" alt="Desk Setup">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://placehold.co/600x400/f1f5f9/1e293b?text=Lighting" alt="Lighting">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="bg-light">
+        <div class="container reveal">
+            <div class="section-title">
+                <h2>Contact Us</h2>
+                <p>Reserve your seat today. Limited seats available.</p>
+            </div>
+            <div class="contact-box">
+                <p style="font-size: 1.1rem;">For admissions and inquiries, call us at:</p>
+                <a href="tel:91529152137319" class="phone-display">
+                    <i class="fas fa-phone-alt"></i> 91529152137319
+                </a>
+                <br>
+                <a href="tel:91529152137319" class="btn btn-primary">Call Now</a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <h3>Vikash Digital Library</h3>
+            <p>"A Peaceful Place to Focus, Study, and Succeed"</p>
+            <p style="margin-top: 15px;">
+                <a href="tel:91529152137319"><i class="fas fa-phone"></i> 91529152137319</a>
+            </p>
+            <hr style="border: 0; border-top: 1px solid rgba(255,255,255,0.1); margin: 20px 0;">
+            <p style="font-size: 0.8rem; opacity: 0.7;">&copy; 2026 Vikash Digital Library. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Menu Script
+        function toggleMenu() {
+            const nav = document.getElementById('navLinks');
+            nav.classList.toggle('active');
+        }
+
+        // Scroll Animation Script
+        window.addEventListener('scroll', reveal);
+        function reveal() {
+            var reveals = document.querySelectorAll('.reveal');
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var revealTop = reveals[i].getBoundingClientRect().top;
+                var revealPoint = 150;
+                if (revealTop < windowHeight - revealPoint) {
+                    reveals[i].classList.add('active');
+                }
+            }
+        }
+        reveal(); // Trigger once on load
+    </script>
+</body>
+</html>
